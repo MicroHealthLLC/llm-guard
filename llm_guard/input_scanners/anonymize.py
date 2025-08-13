@@ -92,7 +92,8 @@ class Anonymize(Scanner):
 
         if not entity_types:
             LOGGER.debug(
-                "No entity types provided, using default", default_entities=DEFAULT_ENTITY_TYPES
+                "No entity types provided, using default",
+                default_entities=DEFAULT_ENTITY_TYPES,
             )
             entity_types = DEFAULT_ENTITY_TYPES.copy()
 
@@ -122,7 +123,7 @@ class Anonymize(Scanner):
             recognizer=transformers_recognizer,
             regex_groups=get_regex_patterns(regex_patterns),
             custom_names=hidden_names,
-            supported_languages=ALL_SUPPORTED_LANGUAGES,
+            supported_languages=list(set(["en", language])),
         )
 
     def _remove_conflicts_and_get_text_manipulation_data(
